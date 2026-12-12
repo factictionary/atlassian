@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Executive Status Reports &amp; 1-Click PDF Exporter</title>
+  <style>
+    :root {
+      --brand: #0052cc;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --green-bg: #ecfdf5;
+      --green-fg: #047857;
+      --amber-bg: #fffbeb;
+      --amber-fg: #b45309;
+      --red-bg: #fef2f2;
+      --red-fg: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .pill-green { background: var(--green-bg); color: var(--green-fg); border-color: #a7f3d0; }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-fg); border-color: #fde68a; }
+    .pill-red { background: var(--red-bg); color: var(--red-fg); border-color: #fecaca; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    h3 {
+      margin: 16px 0 6px;
+      font-size: 15px;
+    }
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>Executive Status Reports &amp; 1-Click PDF Exporter</h1>
+      <p>Turn live Jira Cloud sprints, epics, and blockers into C-suite digests, multi-project RAG rollups, report-only A4 PDFs, and 4-slide presentation decks in seconds.</p>
+      <div class="badges">
+        <span class="pill pill-green">Runs on Atlassian</span>
+        <span class="pill">Atlassian Forge</span>
+        <span class="pill">Jira Cloud (Scrum, Kanban &amp; JSM)</span>
+        <span class="pill">Zero External Data Egress</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Where to Find the App in Jira Cloud</h2>
+      <ol>
+        <li><strong>Project View:</strong> Open any Jira project (or Space) and select <strong>Executive Reports &amp; Digest</strong> in the left sidebar.</li>
+        <li><strong>Global Portfolio View:</strong> Open <strong>Apps &rarr; Executive Portfolio Digest</strong> from the top Jira navigation bar to view the cross-project RAG Command Center.</li>
+        <li><strong>Dashboard Gadget:</strong> On any Jira Dashboard, click <strong>Edit &rarr; Add gadget</strong> and search for <strong>Executive Sprint Health &amp; Digest</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>2. Executive Health Score &amp; Metrics</h2>
+      <p>The composite <strong>Executive Health Score (0&ndash;100)</strong> combines delivery completion, velocity vs. baseline, and critical blocker penalties:</p>
+      <ul>
+        <li><strong>Completion Ratio (55 pts):</strong> Percentage of sprint story points (or issues) completed.</li>
+        <li><strong>Velocity vs. Baseline (25 pts):</strong> Compares delivered points against your configured baseline velocity.</li>
+        <li><strong>Blocker Penalty (up to &minus;30 pts):</strong> Deducts 10 points per unresolved Critical/Highest/Flagged issue.</li>
+      </ul>
+      <div class="badges" style="margin-top: 12px;">
+        <span class="pill pill-green">85&ndash;100: EXCELLENT</span>
+        <span class="pill pill-green">70&ndash;84: HEALTHY</span>
+        <span class="pill pill-amber">50&ndash;69: NEEDS ATTENTION</span>
+        <span class="pill pill-red">&lt; 50: CRITICAL RISK</span>
+      </div>
+
+      <h3>Predictability &amp; Risk Signals</h3>
+      <ul>
+        <li><strong>Commitment Predictability %:</strong> Completed points divided by initially committed points.</li>
+        <li><strong>Mid-Sprint Scope Creep:</strong> Tracks unplanned points and tickets added after sprint start.</li>
+        <li><strong>Aging Work (&ge;7 Days) &amp; Carry-Over:</strong> Flags stalled in-progress items, multi-sprint carry-overs, and unestimated tickets.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Exports, Presentations &amp; Audit Snapshots</h2>
+      <ul>
+        <li><strong>Report-Only A4 PDF &amp; Print:</strong> Open the <strong>PDF &amp; Print</strong> tab and click <strong>Print / Save as PDF</strong> to export only the executive brief (Jira headers, sidebars, and app tabs are automatically hidden). You can also click <strong>Download HTML Brief</strong> for an offline file.</li>
+        <li><strong>1-Click Slack &amp; Email Digest:</strong> Open <strong>Slack &amp; Email</strong> and click <strong>Copy Markdown Digest</strong> or <strong>Copy Plain Text Email</strong>.</li>
+        <li><strong>Presentation Mode:</strong> Open <strong>Presentation</strong> for a 4-slide steering committee deck (Overview, Delivered Milestones, Blockers, Forward Outlook).</li>
+        <li><strong>Frozen Snapshots:</strong> Click <strong>Freeze Snapshot</strong> to lock sprint figures into immutable historical records for quarter-end audits and multi-sprint trend tracking.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Branding &amp; Configuration</h2>
+      <p>Open the <strong>Branding &amp; Config</strong> tab to customize the app for your organization:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Setting</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Organization Name &amp; Logo URL</strong></td>
+            <td>Displays your business unit name and optional HTTPS logo in headers, slides, and PDFs.</td>
+          </tr>
+          <tr>
+            <td><strong>Brand Accent Color</strong></td>
+            <td>Customizes the accent color across headers, buttons, progress bars, and PDF exports.</td>
+          </tr>
+          <tr>
+            <td><strong>Executive Target Audience</strong></td>
+            <td>Switch narrative tone between <em>C-Suite</em>, <em>Engineering Leadership</em>, and <em>Board / QBR Rollup</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>Target Baseline Velocity</strong></td>
+            <td>Story point benchmark used for velocity variance and Health Score calculation (default: <code>45</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Story Points Custom Field ID</strong></td>
+            <td>Jira Cloud field ID for story points (default: <code>customfield_10016</code>; Classic: <code>customfield_10026</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Custom JQL Filter</strong></td>
+            <td>Optional JQL override for Kanban boards, Jira Service Management (JSM), or cross-board reporting.</td>
+          </tr>
+          <tr>
+            <td><strong>Portfolio Project Keys</strong></td>
+            <td>Comma-separated project keys (e.g. <code>PLAT, BILL, MOB</code>) for the Global Portfolio Rollup.</td>
+          </tr>
+          <tr>
+            <td><strong>Weekly Snapshot Archival</strong></td>
+            <td>Automatically freezes a weekly historical snapshot inside Atlassian Forge storage.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>5. Security, Privacy &amp; Data Residency</h2>
+      <ul>
+        <li><strong>100% Runs on Atlassian:</strong> All compute and storage run strictly inside Atlassian's Forge cloud infrastructure.</li>
+        <li><strong>Zero External Egress:</strong> No Jira data, metrics, or reports are ever transmitted to third-party servers.</li>
+        <li><strong>Minimal Read Scopes:</strong> Requests only <code>read:jira-work</code>, <code>read:jira-user</code>, and <code>storage:app</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>6. Support &amp; Troubleshooting</h2>
+      <ul>
+        <li><strong>Story points showing 0?</strong> Check your Jira site's Story Points custom field ID in <em>Branding &amp; Config</em> (try <code>customfield_10016</code> or <code>customfield_10026</code>).</li>
+        <li><strong>Using Kanban or JSM without sprints?</strong> Enter a <strong>Custom JQL Filter</strong> such as <code>project = "KAN" AND statusCategory != Done ORDER BY priority DESC</code>.</li>
+        <li><strong>Need help?</strong> Contact <a href="mailto:factictionary@gmail.com">factictionary@gmail.com</a>.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      Executive Status Reports &amp; 1-Click PDF Exporter &bull; Built on Atlassian Forge
+    </footer>
+  </div>
+</body>
+</html>
